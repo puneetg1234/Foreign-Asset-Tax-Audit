@@ -1,0 +1,20 @@
+ay,filed_on,return_type,form,residential_status,schedule_fa_filled,fa_period,fa_reported_closing_inr,fa_reported_peak_inr,os_foreign_dividend_inr,os_foreign_interest_inr,cg_foreign_stcg_inr,cg_foreign_ltcg_inr,fsi_total_inr,tr_ftc_claimed_inr,form67_filed,notes
+2008-09,2008-07-25,original,ITR-2,ROR,NA,CY,,,,,,,,,,FICTIONAL sample
+2009-10,2009-07-25,original,ITR-2,ROR,NA,CY,,,,,,,,,,FICTIONAL sample
+2010-11,2010-07-25,original,ITR-2,ROR,NA,CY,,,,,,,,,,FICTIONAL sample
+2011-12,2011-07-25,original,ITR-2,ROR,NA,CY,,,,,,,,,,FICTIONAL sample
+2012-13,2012-07-25,original,ITR-2,ROR,N,CY,,,,,,,,,,FICTIONAL sample
+2013-14,2013-07-25,original,ITR-2,ROR,N,CY,,,1161,,,44231,,290,,FICTIONAL sample
+2014-15,2014-07-25,original,ITR-2,ROR,N,CY,,,,,,,,,,FICTIONAL sample
+2015-16,2015-07-25,original,ITR-2,ROR,N,CY,,,,,,,,,,FICTIONAL sample
+2016-17,2016-07-25,original,ITR-2,ROR,Y,CY,,,,,,,,,,FICTIONAL sample
+2017-18,2017-07-25,original,ITR-2,ROR,Y,CY,,,,,,,,,,FICTIONAL sample
+2018-19,2018-07-25,original,ITR-2,ROR,Y,CY,,,2843,,,,,711,N,FICTIONAL sample
+2019-20,2019-07-25,original,ITR-2,ROR,Y,CY,,,,,,52913,,,,FICTIONAL sample
+2020-21,2020-07-25,original,ITR-2,ROR,N,CY,,,,,,,,,,FICTIONAL sample
+2021-22,2021-07-25,original,ITR-2,ROR,N,CY,,,,,,,,,,FICTIONAL sample
+2022-23,2022-07-25,original,ITR-2,ROR,N,CY,,,,,,,,,,FICTIONAL sample
+2023-24,2023-07-25,original,ITR-2,ROR,N,CY,,,,,,,,,,FICTIONAL sample
+2024-25,2024-07-25,original,ITR-2,ROR,Y,CY,,,,,,,,,,FICTIONAL sample
+2025-26,2025-07-25,original,ITR-2,ROR,N,CY,,,13391,,,,,3348,Y,FICTIONAL sample
+2026-27,2026-09-10,original,ITR-2,ROR,N,CY,,,,,,,,,,FICTIONAL sample (filed after 16-8-2026)

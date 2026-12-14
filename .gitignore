@@ -1,0 +1,26 @@
+# --- Personal tax data: never commit it ---
+# Audit workspaces created by the skill
+fa-audit/
+00_rules/
+01_inputs/
+02_data/
+03_audit/
+04_remedy/
+05_filing/
+review/
+review_log.md
+# Real documents dropped in by mistake
+*.pdf
+*.zip
+*.xlsx
+*.xls
+
+# --- Generated files ---
+skills/itr-foreign-asset-audit/examples/out/
+__pycache__/
+*.pyc
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+desktop.ini

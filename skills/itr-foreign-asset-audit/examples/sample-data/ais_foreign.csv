@@ -1,0 +1,11 @@
+source,period_type,period,info_type,institution,account_last4,amount,currency,source_doc
+FAI,CY,2022,dividend,Example Brokerage LLC,1234,120.00,USD,FICTIONAL sample FAI CY2022
+FAI,CY,2022,gross_proceeds,Example Brokerage LLC,1234,1150.00,USD,FICTIONAL sample FAI CY2022
+FAI,CY,2022,balance,Example Brokerage LLC,1234,26670.00,USD,FICTIONAL sample FAI CY2022
+FAI,CY,2023,dividend,Example Brokerage LLC,1234,130.00,USD,FICTIONAL sample FAI CY2023
+FAI,CY,2023,interest,Example Brokerage LLC,1234,12.00,USD,FICTIONAL sample FAI CY2023
+FAI,CY,2023,gross_proceeds,Example Brokerage LLC,1234,1500.00,USD,FICTIONAL sample FAI CY2023
+FAI,CY,2023,balance,Example Brokerage LLC,1234,31907.00,USD,FICTIONAL sample FAI CY2023
+FAI,CY,2024,dividend,Example Brokerage LLC,1234,150.00,USD,FICTIONAL sample FAI CY2024
+FAI,CY,2024,balance,Example Brokerage LLC,1234,40000.00,USD,FICTIONAL sample FAI CY2024
+AIS,FY,2023-24,foreign_remittance,,,500000.00,INR,FICTIONAL sample AIS FY2023-24

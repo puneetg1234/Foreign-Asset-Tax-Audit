@@ -1,0 +1,6 @@
+sale_id,sale_date,lot_id,shares,proceeds_usd,fees_usd,sale_type,source
+S01,2012-05-10,L01,40,2400.0,10.0,voluntary,FICTIONAL sample
+S02,2016-02-10,L02,20,1400.0,10.0,voluntary,FICTIONAL sample
+S03,2018-08-20,L04,10,1400.0,10.0,voluntary,FICTIONAL sample
+S04,2022-01-10,L07,5,1150.0,5.0,voluntary,FICTIONAL sample
+S05,2023-03-15,L08,6,1500.0,1.0,sell_to_cover,FICTIONAL sample
