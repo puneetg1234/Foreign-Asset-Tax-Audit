@@ -1,0 +1,8 @@
+pay_date,gross_usd,tax_withheld_usd,reinvest_lot_id,source
+2012-06-15,20.0,5.0,,FICTIONAL sample
+2015-06-15,30.0,7.5,,FICTIONAL sample
+2017-06-15,40.0,10.0,,FICTIONAL sample
+2019-06-14,225.0,56.25,L06,FICTIONAL sample
+2022-06-15,120.0,30.0,,FICTIONAL sample
+2024-06-14,150.0,37.5,,FICTIONAL sample
+2025-06-13,160.0,40.0,,FICTIONAL sample
