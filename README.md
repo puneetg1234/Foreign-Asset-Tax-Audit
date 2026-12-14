@@ -4,7 +4,7 @@ A Claude skill, `itr-foreign-asset-audit`, that audits an Indian resident's past
 
 > **FAST-DS Form 1 deadline: 31-Dec-2026** (unless the skill's Phase 0 refresh finds an extension).
 
-> ⚠️ **Not legal or tax advice.** The skill produces working papers from official texts and the user's documents. Judgement calls go to a Chartered Accountant. Nothing paid under FAST-DS is refundable.
+> **Not legal or tax advice.** The skill produces working papers from official texts and the user's documents. Judgement calls go to a Chartered Accountant. Nothing paid under FAST-DS is refundable.
 
 ## What it does
 1. **Phase 0, every run: refreshes the official rules.** It checks CBDT notifications, circulars, press releases, FAQs, the FAST-DS Rules and portal pages for anything newer than its baseline. It reads the official PDFs in full, using an in-browser extractor because incometaxindia.gov.in blocks automated fetchers, and writes a dated rules snapshot.
@@ -63,3 +63,6 @@ Version 0.1 (14-Dec-2026). Tested end to end on the fictional dataset only. Befo
 
 ## License
 MIT. See [LICENSE](LICENSE). The licence covers the code and documentation in this repository. It isn't tax advice, and it doesn't cover the official CBDT documents the skill reads.
+
+## Other related repos on Github
+https://github.com/bhavykhatri/fast-ds-2026-skill  -> This repo was used as a starting baseline to modify and enhance the skills.
