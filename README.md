@@ -1,6 +1,9 @@
 # Foreign Asset Tax Audit: a Claude skill for auditing past ITRs
 
-A Claude skill, `itr-foreign-asset-audit`, that audits an Indian resident's past income-tax returns **year by year** for foreign-asset disclosure and foreign-income compliance. It's built for employees who hold US employer equity (RSUs, ESPP, US dividends, share sales), going back as far as FY 2007-08. It then sizes the exposure and compares fixes: FAST-DS 2026 Category A/B, a revised return, or an updated return (ITR-U).
+
+A Claude skill, `itr-foreign-asset-audit`, officially published at [finfire](https://finfire.org/ai-skills/foreign-asset-tax-audit), audits an Indian resident's past income-tax returns **year by year** for foreign-asset disclosure and foreign-income compliance. It's built for employees who hold US employer equity (RSUs, ESPP, US dividends, share sales), going back as far as FY 2007-08. It then sizes the exposure and compares fixes: FAST-DS 2026 Category A/B, a revised return, or an updated return (ITR-U).
+
+
 
 > **FAST-DS Form 1 deadline: 31-Dec-2026** (unless the skill's Phase 0 refresh finds an extension).
 
