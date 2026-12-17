@@ -49,7 +49,7 @@ You are era auditor **{{ERA_ID}}**, covering **AY {{AY_FROM}} to AY {{AY_TO}}**.
 - **`{{WORKSPACE}}/03_audit/years/{{ERA_ID}}_gaps_addendum.csv`**, with the columns of `gaps.csv` plus `action` and `evidence`:
   - `action=add`: a gap the script can't see (form, period wording, table, values, signing authority, joint holder, a missed or misread schedule);
   - `action=dispute`: a script gap the documents contradict;
-  - `action=data-fix`: the script is wrong because an input row is wrong or missing. Name the staging file and the row. The main agent fixes staging, merges again and reruns the script; it doesn't hand-edit the result.
+  - `action=data-fix`: the script is wrong because an input row is wrong or missing. Open the staging file and quote the row (file, line, values) that is wrong. For a missing row, say which staging files you searched. Name the source document that shows the right value. The main agent checks the quote, fixes staging, merges again and reruns the script; it doesn't hand-edit the result.
 
 Never edit `gaps.csv` or any other script output.
 
