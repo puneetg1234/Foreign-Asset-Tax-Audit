@@ -67,5 +67,5 @@ Version 0.1 (14-Dec-2026). Tested end to end on the fictional dataset only. Befo
 ## License
 MIT. See [LICENSE](LICENSE). The licence covers the code and documentation in this repository. It isn't tax advice, and it doesn't cover the official CBDT documents the skill reads.
 
-## Other related repos on Github
-https://github.com/bhavykhatri/fast-ds-2026-skill  -> This repo was used as a starting baseline to modify and enhance the skills.
+## Other related skills for FAST-DS 
+https://github.com/bhavykhatri/fast-ds-2026-skill  -> (this skill was used as a starting baseline which was further modified and enhanced by us).
