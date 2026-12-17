@@ -15,26 +15,37 @@ A Claude skill, `itr-foreign-asset-audit`, officially published at [finfire](htt
 3. **Or reads the portal:** it opens the e-filing login in the browser, **the user signs in themselves**, and it reads AIS, filed returns, Form 67s and notices on screen.
 4. **Audits each AY:** what Schedule FA, OS, CG, FSI and TR should have shown vs what was filed. It applies the rules of each era: FBT years, perquisite taxation, Schedule FA from AY 2012-13, Black Money Act from AY 2016-17, Form 67, 36/24-month terms, LTCG rates and carve-outs. It checks each Form 67 against the return and the withholding, and reconciles AIS/FAI with the user's records.
 5. **Classifies and costs the fixes:** FAST-DS lot by lot (Category A or B, Rule 3 valuation, caps including sold lots), ITR-U vs Category A per income item, revised return for AY 2026-27, and the order to do them in.
-6. **Writes the report and runs an independent review**, then (if chosen) prepares the FAST-DS package and stops before anything is filed or paid.
+6. **Writes the report and runs an independent review panel.** Parallel blind reviewers recompute sample years, every FAST-DS figure (twice, independently) and every Form 67 and AIS item. A compliance reviewer checks the draft against the rules. If FAST-DS is chosen, the skill then prepares the package and stops before anything is filed or paid.
+
+**Fan-out.** Where Claude can run subagents (Claude Code), the rules refresh, document extraction, per-era audit and review run as parallel units:
+- one main agent talks to the user, drives the browser, merges results and decides;
+- each unit writes only its own files;
+- `scripts/merge_staging.py` combines the extracted data and lists every figure two documents disagree on.
+
+Where there are no subagents (Claude apps), the same units run one after another. See `references/orchestration.md`.
 
 ## Layout
 ```
 skills/itr-foreign-asset-audit/      the skill
   SKILL.md                           workflow: Phase 0-7, triage path, hard rules
   references/                        official baseline, year-by-year rules, document registry,
-                                     checklist, remedies, input guide, portal/AIS, FAST-DS filing
-  scripts/                           browser_pdf_text.js, itr_extract.py, build_audit.py,
+                                     checklist, remedies, input guide, portal/AIS, FAST-DS filing,
+                                     orchestration (fan-out units, waves, joins, fallback)
+  agents/                            unit prompt templates: rules researcher, extractor,
+                                     era auditor, review panel (years, FAST-DS, Form 67/AIS,
+                                     compliance) + shared rules
+  scripts/                           browser_pdf_text.js, itr_extract.py, merge_staging.py, build_audit.py,
                                      remedy_compare.py, quoted_share_fmv.py, fastds_payable.py,
                                      sbi_tt_rate.py, compress_pdf.py
   templates/                         empty CSVs with the expected headers
   examples/                          fictional dataset + generator; see examples/README.md
-agents/itr-audit-reviewer.md         independent blind-recomputation reviewer
+agents/itr-audit-reviewer.md         single-agent alternative to the review panel
 .gitignore                           keeps audit workspaces and personal documents out of git
 LICENSE                              MIT
 ```
 
 ## Install
-- **Claude Code:** copy `skills/itr-foreign-asset-audit` to `~/.claude/skills/` and `agents/itr-audit-reviewer.md` to `~/.claude/agents/`.
+- **Claude Code:** copy `skills/itr-foreign-asset-audit` to `~/.claude/skills/`. The fan-out unit templates are inside the skill, so nothing else is needed. Optionally, copy `agents/itr-audit-reviewer.md` to `~/.claude/agents/` for a single-agent review.
 - **Claude apps:** zip `skills/itr-foreign-asset-audit` and upload it under Settings → Capabilities → Skills.
 
 Then ask, for example: *"Audit my past ITRs for foreign assets — I've had RSUs and ESPP since 2008."*
@@ -62,7 +73,7 @@ All checked against the full text of the FAST-DS Rules (Notification 114/2026) a
 - [e-Filing portal: FADS 2026 help](https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/foreign-assets-small-taxpayers-disclosure-scheme-2026)
 
 ## Status
-Version 0.1 (14-Dec-2026). Tested end to end on the fictional dataset only. Before relying on it, test it on real returns and have a CA review the year-rules table: every row marked "verify" in `references/year-rules.md` must be confirmed against official text.
+Version 0.2 (17-Dec-2026): parallel fan-out of Phases 0, 1/3, 4 and 6, and `merge_staging.py`. Version 0.1: 14-Dec-2026. The scripts are tested end to end on the fictional dataset only. Before relying on it, test it on real returns and have a CA review the year-rules table: every row marked "verify" in `references/year-rules.md` must be confirmed against official text.
 
 ## License
 MIT. See [LICENSE](LICENSE). The licence covers the code and documentation in this repository. It isn't tax advice, and it doesn't cover the official CBDT documents the skill reads.

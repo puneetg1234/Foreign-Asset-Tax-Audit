@@ -23,11 +23,13 @@ The user may upload anything relevant; `documents.md` says how to recognise and 
 Keep originals untouched in `01_inputs/`. Password-protected PDFs: the user opens them, or saves unlocked copies.
 
 ## 2. Reading the documents
-- **JSON/XML files** (returns, AIS, Form 67): `python scripts/itr_extract.py <file> --out 02_data/` writes every value with its path, plus a summary of the foreign-related parts. Key names change between years and forms, so read the summary and map the fields yourself.
+- **JSON/XML files** (returns, AIS, Form 67): `python scripts/itr_extract.py <file> --out 02_data/staging/<UNIT>/raw/` writes every value with its path, plus a summary of the foreign-related parts. Key names change between years and forms, so read the summary and map the fields yourself.
 - **PDF returns and statements:** use the Read tool, page by page (it renders text and images). Scanned pages: read them visually and label the figures "transcribed".
 - Every figure you type into a CSV gets a `source` (document and page).
 
 ## 3. Data files (`02_data/`, headers in `templates/`)
+Write them in `02_data/staging/<UNIT>/` (your own rows in `staging/MAIN/`). Then build `02_data/` with `python scripts/merge_staging.py --staging 02_data/staging --out 02_data`, which also lists any figure two sources disagree on (`references/orchestration.md` §4).
+
 Dates are YYYY-MM-DD; amounts are plain numbers (no currency signs or commas). Leave a field blank when unknown, not zero.
 
 | File | Columns | Notes |

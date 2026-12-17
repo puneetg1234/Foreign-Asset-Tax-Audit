@@ -28,6 +28,14 @@ dividend the records don't have; CY 2024 shows a balance well above the
 holdings' value; AIS shows an LRS remittance in FY 2023-24 with no purchase.
 
 Run:  python make_sample_data.py   (then see examples/README.md)
+      python make_sample_data.py --staging
+          also splits the dataset into examples/out/staging/<unit>/ the way the
+          parallel extraction units would write it (X-BROKER, X-DEPT, X-FX,
+          X-ITR-1 for AY 2008-09 to 2016-17, X-ITR-2 for AY 2017-18 onward),
+          with one exact duplicate (residency FY 2015-16, in both ITR units)
+          and one deliberate conflict (X-ITR-2 also reports a different Form
+          12BA figure for FY 2013-14). merge_staging.py should rebuild
+          sample-data/ exactly and flag only that conflict.
 """
 import csv
 import datetime as dt
@@ -39,6 +47,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
 import build_audit as ba  # noqa: E402
 
 OUT = os.path.join(HERE, "sample-data")
+STAGING = os.path.join(HERE, "out", "staging")
 SRC = "FICTIONAL sample"
 
 
@@ -200,5 +209,49 @@ def main():
     print(f"Sample data written to {OUT}")
 
 
+def read_back(name):
+    with open(os.path.join(OUT, name), encoding="utf-8", newline="") as fh:
+        rows = list(csv.reader(fh))
+    return rows[0], rows[1:]
+
+
+def write_staging():
+    """Split sample-data/ into per-unit staging folders (see the docstring)."""
+    def put(unit, name, header, rows):
+        if not rows:
+            return
+        os.makedirs(os.path.join(STAGING, unit), exist_ok=True)
+        with open(os.path.join(STAGING, unit, name), "w", encoding="utf-8", newline="") as fh:
+            w = csv.writer(fh)
+            w.writerow(header)
+            w.writerows(rows)
+
+    for name in ("acquisitions.csv", "sales.csv", "dividends.csv", "interest.csv", "prices_cy.csv"):
+        put("X-BROKER", name, *read_back(name))
+    put("X-DEPT", "ais_foreign.csv", *read_back("ais_foreign.csv"))
+    put("X-FX", "fx_rates.csv", *read_back("fx_rates.csv"))
+
+    split_ay = "2017-18"                       # X-ITR-1 up to AY 2016-17 (FY 2015-16)
+    split_fy = "2016-17"
+    for name, col, cut in (("itr_reported.csv", "ay", split_ay), ("form67.csv", "ay", split_ay),
+                           ("perquisites.csv", "fy", split_fy), ("residency.csv", "fy", split_fy)):
+        header, rows = read_back(name)
+        i = header.index(col)
+        early = [r for r in rows if r[i] < cut]
+        late = [r for r in rows if r[i] >= cut]
+        if name == "residency.csv":            # exact duplicate: both batches held the FY 2015-16 Form 16
+            late = [r for r in rows if r[i] == "2015-16"] + late
+        if name == "perquisites.csv":          # conflict: a second copy of the FY 2013-14 Form 12BA, misread
+            bad = next(list(r) for r in rows if r[i] == "2013-14")
+            bad[1] = str(int(float(bad[1])) + 12500)
+            bad[2] = SRC + " Form 12BA (copy in the AY 2017-18 batch)"
+            late = [bad] + late
+        put("X-ITR-1", name, header, early)
+        put("X-ITR-2", name, header, late)
+    print(f"Staging split written to {STAGING}")
+
+
 if __name__ == "__main__":
     main()
+    if "--staging" in sys.argv[1:]:
+        write_staging()

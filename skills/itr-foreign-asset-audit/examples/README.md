@@ -27,3 +27,20 @@ Expected highlights (23 gaps in `gaps.csv`):
 - **Remedy comparison:**
   - ITR-U beats Category A for the AY 2023-24 dividend, thanks to foreign tax credit;
   - FAST-DS beats ITR-U for the AY 2022-23 short-term gain (70% additional tax, no credit).
+
+## Fan-out: staging and merge
+`--staging` also splits the dataset into the per-unit folders that parallel extraction units would write (`examples/out/staging/X-BROKER`, `X-DEPT`, `X-FX`, `X-ITR-1`, `X-ITR-2`). It includes one exact duplicate and one deliberate conflict:
+```
+python examples/make_sample_data.py --staging
+python scripts/merge_staging.py --staging examples/out/staging --out examples/out/02_data
+diff -r --strip-trailing-cr -x merge_conflicts.csv examples/sample-data examples/out/02_data
+python scripts/build_audit.py --data examples/out/02_data --out examples/out/03_audit_merged --avg-price 330
+```
+Expected:
+- **The merge exits with status 2.** The residency duplicate for FY 2015-16 is dropped. `merge_conflicts.csv` lists exactly one conflict: Form 12BA for FY 2013-14, ₹1,50,275 from X-ITR-1 (kept) vs ₹1,62,775 from X-ITR-2.
+- **`diff` prints nothing:** the merged files equal `sample-data/`.
+- **The audit on the merged data finds the same 23 gaps.**
+
+In a real run, you'd correct the wrong staging row and merge again until the exit status is 0.
+
+Running `make_sample_data.py` rewrites `sample-data/` with Windows line endings (CRLF). The figures don't change.

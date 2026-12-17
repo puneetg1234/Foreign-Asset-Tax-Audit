@@ -28,7 +28,7 @@ Labels change, so confirm each one on screen.
 ## 3. Reading and recording
 - Prefer `get_page_text` and `read_page`; use screenshots only when the layout matters.
 - AIS and FAI PDFs are protected with the PAN and date of birth. Ask the user to open them, or read the same data on screen instead.
-- Record what you found in `01_inputs/ais/portal_notes.md`: screen, AY or CY, values and retrieval date. Mask PAN and account numbers. Put the foreign items into `02_data/ais_foreign.csv` and any Form 67 data into `02_data/form67.csv`.
+- Record what you found in `01_inputs/ais/portal_notes.md`: screen, AY or CY, values and retrieval date. Mask PAN and account numbers. Put the foreign items into `02_data/staging/MAIN/ais_foreign.csv` and any Form 67 data into `02_data/staging/MAIN/form67.csv`; `scripts/merge_staging.py` merges them with the extraction units' files.
 - The FAI report is incomplete: it starts around CY 2022 and can lag by a year. Declare from the user's complete records and reconcile FAI to them.
 
 ## 4. Downloads
